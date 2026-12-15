@@ -3,63 +3,91 @@ name: Release PASPAS
 on:
   push:
     tags:
-      - '[0-9]+.*' # version: 2.x.x.x
+      - "[0-9]+.*" # version: 2.x.x.x
 
 jobs:
-  build:
+  # Portable zips: cross-compile on Linux, no Windows runner needed
+  portable:
     runs-on: windows-latest
     permissions:
       contents: read
     strategy:
       matrix:
         arch: [win-x64, win-x86, win-arm64]
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '10.0.x'
-        allow-prerelease: true
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          allow-prerelease: true
 
-    - name: Publish Single File Executable
-      run: dotnet publish PASPAS.csproj -c Release -r ${{ matrix.arch }} -p:PublishSingleFile=true -p:SelfContained=true -p:ReadyToRun=false -p:PublishTrimmed=false --output ./publish
+      - name: Publish single-file executable
+        run: dotnet publish PASPAS.csproj -c Release -r ${{ matrix.arch }} -p:PublishSingleFile=true -p:SelfContained=true -p:ReadyToRun=false -p:PublishTrimmed=false --output ./publish
 
-    - name: Create Portable Zip
-      run: Compress-Archive -Path ./publish/PASPAS.exe -DestinationPath ./PASPAS-${{ github.ref_name }}-${{ matrix.arch }}-portable.zip
+      - name: Create portable zip
+        shell: pwsh
+        run: Compress-Archive -Path ./publish/PASPAS.exe -DestinationPath PASPAS-${{ github.ref_name }}-${{ matrix.arch }}-portable.zip -Force
 
-    - name: Install Inno Setup
-      run: choco install innosetup -y --no-progress
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PASPAS-${{ matrix.arch }}-portable
+          path: PASPAS-${{ github.ref_name }}-${{ matrix.arch }}-portable.zip
 
-    - name: Create Installer (Setup.exe)
-      run: iscc installer.iss /DMyArch=${{ matrix.arch }} /DMyVersion=${{ github.ref_name }}
+  # Installers: need Windows tooling (Inno Setup)
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-    - name: Upload artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: PASPAS-${{ matrix.arch }}
-        path: |
-          ./PASPAS-${{ github.ref_name }}-${{ matrix.arch }}-portable.zip
-          ./PASPAS-${{ github.ref_name }}-Setup-${{ matrix.arch }}.exe
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+          allow-prerelease: true
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installers
+        shell: pwsh
+        run: |
+          foreach ($arch in @('win-x64', 'win-x86', 'win-arm64')) {
+            dotnet publish PASPAS.csproj -c Release -r $arch -p:PublishSingleFile=true -p:SelfContained=true -p:ReadyToRun=false -p:PublishTrimmed=false --output ./publish
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            iscc installer.iss /DMyArch=$arch /DMyVersion=${{ github.ref_name }}
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Remove-Item -Recurse -Force ./publish
+          }
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PASPAS-installers
+          path: PASPAS-*Setup-*.exe
 
   release:
-    needs: build
+    needs: [portable, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-    - name: Download all artifacts
-      uses: actions/download-artifact@v4
-      with:
-        path: artifacts
-        merge-multiple: true
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
 
-    - name: Create GitHub Release
-      uses: softprops/action-gh-release@v2
-      with:
-        files: artifacts/*
-        generate_release_notes: true
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

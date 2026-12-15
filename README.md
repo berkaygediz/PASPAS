@@ -4,39 +4,27 @@
 
 # PASPAS
 
-All-in-one system utility to clean temporary files, review registry entries, uninstall programs, and tweak Windows performance.
+All-in-one Windows utility to clean temporary files, review registry entries, uninstall programs, and apply reversible system tweaks.
 
 ## Features
 
-- **System Cleanup:** Scans and deletes temporary files, system logs, memory dumps, and prefetch data. Includes Basic, Advanced, and Custom modes.
-- **Registry Scanner:** Scans 9 specific registry categories for orphaned entries and invalid file paths. You stay in control: scan first, review manually, and delete only what you choose. It safely excludes critical OS files and hardware vendor entries (Microsoft, Windows, Intel, NVIDIA, Realtek, etc.) to protect system stability and help clear forensically sensitive data.
-- **Program Uninstaller:** Quickly detects installed software (32-bit and 64-bit) and allows batch uninstallation.
-- **System Tweaks:** Applies registry and service modifications to enhance privacy and performance:
-  - Disable Windows telemetry and Defender sample submission.
-  - Clear user activity history.
-  - Set unnecessary background services to manual startup.
-- **Multitasking:** Built on .NET 10 with direct system calls and minimal dependencies. Tasks run in the background, allowing you to clean, review the registry, apply tweaks, and uninstall programs simultaneously without freezing the UI.
+- **System Cleanup:** Cleans temporary files, logs, memory dumps, prefetch data, GPU shader caches, Delivery Optimization cache, and legacy web caches in Basic, Advanced, or Custom mode.
+- **Registry Scanner:** Scans 9 registry categories for orphaned entries and broken paths, excluding critical OS and hardware vendor entries so you only remove what you review.
+- **Program Uninstaller:** Lists 32-bit and 64-bit programs with search, sorting, batch removal, optional restore points, and leftover cleanup.
+- **System Tweaks:** 8 reversible tweaks (telemetry, activity history, widgets, recommendations, location, background services, and UTC clock), each with its own revert button.
+- **Customization:** 7 languages (English, Turkish, French, Spanish, Japanese, Azerbaijani, Chinese), 6 themes (Light, Dark, Frutiger Aero, W98, Luna, Aqua), and GUI scaling (0.9x to 1.45x).
+- **Meshranium Integration (Optional):** Optional cross-app integration that is disabled by default and can be toggled on or off anytime from the About screen.
 
 ## Installation
 
-Download the latest release from one of the following sources:
-
-- **GitHub Releases:** [Download](https://github.com/berkaygediz/PASPAS)
-- **Microsoft Store:** [Install](ms-windows-store://pdp/?productid=PASPAS)
-
-### Package Managers
-
-You can also install PASPAS using your preferred package manager:
-
-**Winget:**
+- **GitHub Releases:** [Download](https://github.com/berkaygediz/PASPAS/releases)
+- **Microsoft Store:**
+  <a href="https://apps.microsoft.com/detail/9pbvt4sppm8d?referrer=appbadge&mode=full" target="_blank" rel="noopener noreferrer">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
+  </a>
 
 ```bash
-winget install berkaygediz.PASPAS
-```
-
-**Chocolatey:**
-
-```bash
+winget install -e --id berkaygediz.PASPAS
 choco install paspas
 ```
 
@@ -54,22 +42,16 @@ choco install paspas
 ## Requirements
 
 - Windows 10 (17763+) or Windows 11
-- Administrator privileges
+- Administrator privileges for system-wide cleanup, tweaks, and machine-level uninstalls
 
-## Build
+## Build from Source
 
-Clone the repository and run using .NET 10 SDK:
+Requires the .NET 10 SDK:
 
 ```bash
 git clone https://github.com/berkaygediz/PASPAS.git
 cd PASPAS
 dotnet run -c Release
-```
-
-To publish a single-file executable:
-
-```bash
-dotnet publish PASPAS.csproj -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true -p:PublishTrimmed=false
 ```
 
 ## Notes
@@ -83,7 +65,7 @@ PASPAS has been in development for quite some time. The initial source code was 
 - [Softpedia](https://www.softpedia.com/get/Tweak/System-Tweak/PASPAS.shtml) (Robert Condorache ⭐ 4.0 / Users ⭐ 4.7)
 - [Softaro](https://softaro.jp/paspas/) (2025/02/28 09:28)
 - [PlanetaSofta](https://planetasofta.ru/windows/system-tweak/paspas)
-- [AlternativeTo](https://alternativeto.net/software/berkaygediz-paspas/about/) (Users ⭐ 4.9)
+- [AlternativeTo](https://alternativeto.net/software/berkaygediz-paspas/about/) (Users ⭐ 5.0)
 - [YouTube - Actualia tech](https://www.youtube.com/watch?v=Il3TOGORYoM) (24.08.2023)
 
 ## License

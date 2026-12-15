@@ -269,6 +269,66 @@ namespace PASPAS.Properties
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ShaderCache
+        {
+            get
+            {
+                return ((bool)(this["ShaderCache"]));
+            }
+            set
+            {
+                this["ShaderCache"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DeliveryOptimization
+        {
+            get
+            {
+                return ((bool)(this["DeliveryOptimization"]));
+            }
+            set
+            {
+                this["DeliveryOptimization"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool LegacyWebCache
+        {
+            get
+            {
+                return ((bool)(this["LegacyWebCache"]));
+            }
+            set
+            {
+                this["LegacyWebCache"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool CBSLogs
+        {
+            get
+            {
+                return ((bool)(this["CBSLogs"]));
+            }
+            set
+            {
+                this["CBSLogs"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("en")]
         public string Language
         {
@@ -279,6 +339,96 @@ namespace PASPAS.Properties
             set
             {
                 this["Language"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("light")]
+        public string Theme
+        {
+            get
+            {
+                return ((string)(this["Theme"]));
+            }
+            set
+            {
+                this["Theme"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool TweaksRestorePoint
+        {
+            get
+            {
+                return ((bool)(this["TweaksRestorePoint"]));
+            }
+            set
+            {
+                this["TweaksRestorePoint"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UninstallRestorePoint
+        {
+            get
+            {
+                return ((bool)(this["UninstallRestorePoint"]));
+            }
+            set
+            {
+                this["UninstallRestorePoint"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UninstallQuiet
+        {
+            get
+            {
+                return ((bool)(this["UninstallQuiet"]));
+            }
+            set
+            {
+                this["UninstallQuiet"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UninstallLeftovers
+        {
+            get
+            {
+                return ((bool)(this["UninstallLeftovers"]));
+            }
+            set
+            {
+                this["UninstallLeftovers"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        public int GuiScale
+        {
+            get
+            {
+                return ((int)(this["GuiScale"]));
+            }
+            set
+            {
+                this["GuiScale"] = value;
             }
         }
     }

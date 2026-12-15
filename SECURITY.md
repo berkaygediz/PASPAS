@@ -6,9 +6,9 @@ Only the latest releases receive security updates. Older versions are no longer 
 
 | Version   | Supported          |
 | --------- | ------------------ |
-| 2.0.x.x   | :white_check_mark: |
-| 1.0.6.x   | :x:                |
-| < 1.0.6.x | :x:                |
+| 2.2.x     | :white_check_mark: |
+| 2.1.x     | :white_check_mark: |
+| < 2.1.0   | :x:                |
 
 ## Reporting a Vulnerability
 

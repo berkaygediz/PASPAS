@@ -38,11 +38,17 @@
             this.processPanel = new System.Windows.Forms.Panel();
             this.exitBtn = new System.Windows.Forms.Button();
             this.minimizeBtn = new System.Windows.Forms.Button();
+            this.themeBtn = new System.Windows.Forms.Button();
+            this.adminBtn = new System.Windows.Forms.Button();
             this.tweaksBtn = new System.Windows.Forms.Button();
             this.tweaksPanel = new System.Windows.Forms.Panel();
             this.programsPanel = new System.Windows.Forms.Panel();
             this.registryPanel = new System.Windows.Forms.Panel();
+            this.uninstallConfirmPanel = new System.Windows.Forms.Panel();
+            this.uninstallProgressPanel = new System.Windows.Forms.Panel();
+            this.uninstallLeftoverPanel = new System.Windows.Forms.Panel();
             this.languageSelector = new System.Windows.Forms.ComboBox();
+            this.themeSelector = new System.Windows.Forms.ComboBox();
 
             this.controlPanel.SuspendLayout();
             this.logoPanel.SuspendLayout();
@@ -170,7 +176,7 @@
             this.versionCode.Name = "versionCode";
             this.versionCode.Size = new System.Drawing.Size(77, 13);
             this.versionCode.TabIndex = 0;
-            this.versionCode.Text = "Omni 2026.07";
+            this.versionCode.Text = "Omni 2026.11";
 
             // logoPanel
             this.logoPanel.BackColor = System.Drawing.Color.Yellow;
@@ -233,6 +239,7 @@
             this.processPanel.TabIndex = 13;
 
             // tweaksPanel
+            this.tweaksPanel.AutoScroll = true;
             this.tweaksPanel.BackColor = System.Drawing.Color.FromArgb(230, 230, 230);
             this.tweaksPanel.Location = new System.Drawing.Point(190, 124);
             this.tweaksPanel.Name = "tweaksPanel";
@@ -245,6 +252,27 @@
             this.programsPanel.Name = "programsPanel";
             this.programsPanel.Size = new System.Drawing.Size(680, 432);
             this.programsPanel.TabIndex = 15;
+
+            // uninstallConfirmPanel
+            this.uninstallConfirmPanel.BackColor = System.Drawing.Color.FromArgb(230, 230, 230);
+            this.uninstallConfirmPanel.Location = new System.Drawing.Point(190, 124);
+            this.uninstallConfirmPanel.Name = "uninstallConfirmPanel";
+            this.uninstallConfirmPanel.Size = new System.Drawing.Size(680, 432);
+            this.uninstallConfirmPanel.TabIndex = 23;
+
+            // uninstallProgressPanel
+            this.uninstallProgressPanel.BackColor = System.Drawing.Color.FromArgb(230, 230, 230);
+            this.uninstallProgressPanel.Location = new System.Drawing.Point(190, 124);
+            this.uninstallProgressPanel.Name = "uninstallProgressPanel";
+            this.uninstallProgressPanel.Size = new System.Drawing.Size(680, 432);
+            this.uninstallProgressPanel.TabIndex = 24;
+
+            // uninstallLeftoverPanel
+            this.uninstallLeftoverPanel.BackColor = System.Drawing.Color.FromArgb(230, 230, 230);
+            this.uninstallLeftoverPanel.Location = new System.Drawing.Point(190, 124);
+            this.uninstallLeftoverPanel.Name = "uninstallLeftoverPanel";
+            this.uninstallLeftoverPanel.Size = new System.Drawing.Size(680, 432);
+            this.uninstallLeftoverPanel.TabIndex = 25;
 
             // registryPanel
             this.registryPanel.BackColor = System.Drawing.Color.FromArgb(230, 230, 230);
@@ -262,7 +290,7 @@
             this.exitBtn.Name = "exitBtn";
             this.exitBtn.Size = new System.Drawing.Size(38, 38);
             this.exitBtn.TabIndex = 18;
-            this.exitBtn.Text = "X";
+            this.exitBtn.Text = "";
             this.exitBtn.UseVisualStyleBackColor = false;
             this.exitBtn.Click += new System.EventHandler(this.exitBtn_Click);
 
@@ -275,22 +303,55 @@
             this.minimizeBtn.Name = "minimizeBtn";
             this.minimizeBtn.Size = new System.Drawing.Size(38, 38);
             this.minimizeBtn.TabIndex = 17;
-            this.minimizeBtn.Text = "—";
+            this.minimizeBtn.Text = "";
             this.minimizeBtn.UseVisualStyleBackColor = false;
             this.minimizeBtn.Click += new System.EventHandler(this.minimizeBtn_Click);
 
+            // themeSelector
+            this.themeSelector.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.themeSelector.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.themeSelector.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.themeSelector.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.themeSelector.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
+            this.themeSelector.FormattingEnabled = true;
+            this.themeSelector.ItemHeight = 34;
+            this.themeSelector.Location = new System.Drawing.Point(513, 21);
+            this.themeSelector.Name = "themeSelector";
+            this.themeSelector.Size = new System.Drawing.Size(110, 38);
+            this.themeSelector.TabIndex = 22;
+
+            // adminBtn
+            this.adminBtn.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            this.adminBtn.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.adminBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.adminBtn.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
+            this.adminBtn.Location = new System.Drawing.Point(741, 21);
+            this.adminBtn.Name = "adminBtn";
+            this.adminBtn.Size = new System.Drawing.Size(38, 38);
+            this.adminBtn.TabIndex = 20;
+            this.adminBtn.Text = "";
+            this.adminBtn.UseVisualStyleBackColor = false;
+            this.adminBtn.Click += new System.EventHandler(this.adminBtn_Click);
+
             // languageSelector
             this.languageSelector.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.languageSelector.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.languageSelector.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.languageSelector.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.languageSelector.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 162);
             this.languageSelector.FormattingEnabled = true;
+            this.languageSelector.ItemHeight = 34;
             this.languageSelector.Items.AddRange(new object[] {
             "English",
-            "Türkçe"});
-            this.languageSelector.Location = new System.Drawing.Point(700, 28);
+            "Türkçe",
+            "Français",
+            "Español",
+            "日本語",
+            "Azərbaycanca",
+            "中文"});
+            this.languageSelector.Location = new System.Drawing.Point(627, 21);
             this.languageSelector.Name = "languageSelector";
-            this.languageSelector.Size = new System.Drawing.Size(75, 25);
+            this.languageSelector.Size = new System.Drawing.Size(110, 38);
             this.languageSelector.TabIndex = 19;
 
             // Main Form
@@ -309,7 +370,6 @@
             this.Name = "Main";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "PASPAS";
-            this.Load += new System.EventHandler(this.PASPAS_Main_Load);
             this.Shown += new System.EventHandler(this.PASPAS_Main_Shown);
 
             // Z-Order Management (DO NOT CHANGE ORDER)
@@ -318,6 +378,8 @@
             this.Controls.Add(this.registryBtn);
             this.Controls.Add(this.tweaksBtn);
             this.Controls.Add(this.minimizeBtn);
+            this.Controls.Add(this.themeSelector);
+            this.Controls.Add(this.adminBtn);
             this.Controls.Add(this.aboutBtn);
             this.Controls.Add(this.optionsBtn);
             this.Controls.Add(this.homeBtn);
@@ -332,6 +394,9 @@
             this.Controls.Add(this.tweaksPanel);
             this.Controls.Add(this.programsPanel);
             this.Controls.Add(this.registryPanel);
+            this.Controls.Add(this.uninstallConfirmPanel);
+            this.Controls.Add(this.uninstallProgressPanel);
+            this.Controls.Add(this.uninstallLeftoverPanel);
             this.Controls.Add(this.processPanel);
 
             this.controlPanel.ResumeLayout(false);
@@ -347,9 +412,11 @@
         #endregion
 
         private System.Windows.Forms.Button aboutBtn;
+        private System.Windows.Forms.Button adminBtn;
         private System.Windows.Forms.Button exitBtn;
         private System.Windows.Forms.Button homeBtn;
         private System.Windows.Forms.Button minimizeBtn;
+        private System.Windows.Forms.Button themeBtn;
         private System.Windows.Forms.Button optionsBtn;
         private System.Windows.Forms.Button registryBtn;
         private System.Windows.Forms.Button tweaksBtn;
@@ -363,10 +430,14 @@
         private System.Windows.Forms.Panel processPanel;
         private System.Windows.Forms.Panel programsPanel;
         private System.Windows.Forms.Panel registryPanel;
+        private System.Windows.Forms.Panel uninstallConfirmPanel;
+        private System.Windows.Forms.Panel uninstallProgressPanel;
+        private System.Windows.Forms.Panel uninstallLeftoverPanel;
         private System.Windows.Forms.Panel sidePanel;
         private System.Windows.Forms.Panel tweaksPanel;
 
         private System.Windows.Forms.ComboBox languageSelector;
+        private System.Windows.Forms.ComboBox themeSelector;
         private System.Windows.Forms.PictureBox logo;
         private System.Windows.Forms.Splitter splitter;
         private System.Windows.Forms.Label title;

@@ -6,9 +6,11 @@ Thanks for your interest in PASPAS. Whether it's a bug fix, a new feature, or a 
 
 1. Fork the repository.
 2. Clone your fork to your local machine:
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/PASPAS.git
    ```
+
 3. Make sure you have the .NET 10 SDK installed.
 4. Open the solution in Visual Studio, VS Code, or Rider.
 
