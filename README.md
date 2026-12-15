@@ -66,7 +66,6 @@ PASPAS has been in development for quite some time. The initial source code was 
 - [Softaro](https://softaro.jp/paspas/) (2025/02/28 09:28)
 - [PlanetaSofta](https://planetasofta.ru/windows/system-tweak/paspas)
 - [AlternativeTo](https://alternativeto.net/software/berkaygediz-paspas/about/) (Users ⭐ 5.0)
-- [AlternativeTo](https://alternativeto.net/software/berkaygediz-paspas/about/) (Users ⭐ 5.0)
 - [YouTube - Actualia tech](https://www.youtube.com/watch?v=Il3TOGORYoM) (24.08.2023)
 
 ## License
