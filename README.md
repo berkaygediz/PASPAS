@@ -19,6 +19,7 @@ All-in-one Windows utility to clean temporary files, review registry entries, un
 
 - **GitHub Releases:** [Download](https://github.com/berkaygediz/PASPAS/releases)
 - **Microsoft Store:**
+ 
   <a href="https://apps.microsoft.com/detail/9pbvt4sppm8d?referrer=appbadge&mode=full" target="_blank" rel="noopener noreferrer">
     <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
   </a>
